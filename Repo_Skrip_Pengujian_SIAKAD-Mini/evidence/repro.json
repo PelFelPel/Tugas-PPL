@@ -1,0 +1,447 @@
+{
+ "BUG-01": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "M10",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "M11",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "M12",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "M13",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": null,
+    "req": "GET /api/courses",
+    "status": 200,
+    "body": {
+     "IF101": "4/3",
+     "IF103": "0/40"
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "M10",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "M11",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "M12",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "M13",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 409,
+    "body": {
+     "error": "KUOTA_PENUH",
+     "message": "Kuota kelas penuh"
+    }
+   },
+   {
+    "user": null,
+    "req": "GET /api/courses",
+    "status": 200,
+    "body": {
+     "IF101": "3/3",
+     "IF103": "0/40"
+    }
+   }
+  ]
+ },
+ "BUG-02": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK201\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 6
+    }
+   },
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK202\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 12
+    }
+   },
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK203\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 18
+    }
+   },
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK204\"}",
+    "status": 422,
+    "body": {
+     "error": "SKS_MELEBIHI_BATAS",
+     "message": "Batas SKS 21, total menjadi 24"
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK201\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 6
+    }
+   },
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK202\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 12
+    }
+   },
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK203\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 18
+    }
+   },
+   {
+    "user": "Budi",
+    "req": "POST /api/krs {\"course_code\": \"MK204\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 24
+    }
+   }
+  ]
+ },
+ "BUG-03": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF102\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 6
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF101\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF102\"}",
+    "status": 409,
+    "body": {
+     "error": "JADWAL_BENTROK",
+     "message": "Bentrok dengan IF101"
+    }
+   }
+  ]
+ },
+ "BUG-04": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 409,
+    "body": {
+     "error": "JADWAL_BENTROK",
+     "message": "Bentrok dengan IF103"
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 409,
+    "body": {
+     "error": "DUPLIKAT",
+     "message": "Mata kuliah sudah diambil"
+    }
+   }
+  ]
+ },
+ "BUG-05": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "Dewi",
+    "req": "GET /api/billing/status",
+    "status": 200,
+    "body": {
+     "nim": "2021004",
+     "ukt": "BELUM_LUNAS"
+    }
+   },
+   {
+    "user": "Dewi",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Dewi",
+    "req": "GET /api/billing/status",
+    "status": 200,
+    "body": {
+     "nim": "2021004",
+     "ukt": "BELUM_LUNAS"
+    }
+   },
+   {
+    "user": "Dewi",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 403,
+    "body": {
+     "error": "UKT_BELUM_LUNAS",
+     "message": "Pembayaran UKT belum lunas"
+    }
+   }
+  ]
+ },
+ "BUG-06": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "DELETE /api/krs/IF103",
+    "status": 200,
+    "body": {
+     "message": "Dibatalkan"
+    }
+   },
+   {
+    "user": null,
+    "req": "GET /api/courses",
+    "status": 200,
+    "body": {
+     "IF101": "0/3",
+     "IF103": "1/40"
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "DELETE /api/krs/IF103",
+    "status": 200,
+    "body": {
+     "message": "Dibatalkan"
+    }
+   },
+   {
+    "user": null,
+    "req": "GET /api/courses",
+    "status": 200,
+    "body": {
+     "IF101": "0/3",
+     "IF103": "0/40"
+    }
+   }
+  ]
+ },
+ "BUG-07": {
+  "build": "v1.0",
+  "actual": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"XX999\"}",
+    "status": 500,
+    "body": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Er"
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"XX999\"}",
+    "status": 404,
+    "body": {
+     "error": "MK_TIDAK_DITEMUKAN",
+     "message": "Mata kuliah XX999 tidak ada"
+    }
+   }
+  ]
+ },
+ "REG-01": {
+  "build": "v1.1-rc",
+  "actual": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "DELETE /api/krs/IF103",
+    "status": 200,
+    "body": {
+     "message": "Dibatalkan"
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 409,
+    "body": {
+     "error": "DUPLIKAT",
+     "message": "Mata kuliah sudah diambil"
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "DELETE /api/krs/IF103",
+    "status": 200,
+    "body": {
+     "message": "Dibatalkan"
+    }
+   },
+   {
+    "user": "Ani",
+    "req": "POST /api/krs {\"course_code\": \"IF103\"}",
+    "status": 201,
+    "body": {
+     "message": "Berhasil",
+     "total_sks": 3
+    }
+   }
+  ]
+ }
+}

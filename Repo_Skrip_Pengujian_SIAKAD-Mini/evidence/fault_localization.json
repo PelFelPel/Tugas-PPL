@@ -1,0 +1,94 @@
+{
+ "BUG-01": {
+  "failing": [
+   "TC12",
+   "TC26",
+   "TC28"
+  ],
+  "seed_line": 159,
+  "score": 0.591,
+  "n_lines": 75,
+  "rank_best": 9,
+  "rank_worst": 21,
+  "exam_worst_pct": 28.0
+ },
+ "BUG-02": {
+  "failing": [
+   "TC15"
+  ],
+  "seed_line": 25,
+  "score": 0.571,
+  "n_lines": 75,
+  "rank_best": 26,
+  "rank_worst": 27,
+  "exam_worst_pct": 36.0
+ },
+ "BUG-03": {
+  "failing": [
+   "TC09"
+  ],
+  "seed_line": 150,
+  "score": 0.8,
+  "n_lines": 72,
+  "rank_best": 1,
+  "rank_worst": 3,
+  "exam_worst_pct": 4.2
+ },
+ "BUG-04": {
+  "failing": [
+   "TC07"
+  ],
+  "seed_line": 138,
+  "score": 0.583,
+  "n_lines": 73,
+  "rank_best": 12,
+  "rank_worst": 23,
+  "exam_worst_pct": 31.5
+ },
+ "BUG-05": {
+  "failing": [
+   "TC18",
+   "TC25"
+  ],
+  "seed_line": 133,
+  "score": 0.562,
+  "n_lines": 73,
+  "rank_best": 5,
+  "rank_worst": 20,
+  "exam_worst_pct": 27.4
+ },
+ "BUG-06": {
+  "failing": [
+   "TC22",
+   "TC26"
+  ],
+  "seed_line": 184,
+  "score": 0.844,
+  "n_lines": 74,
+  "rank_best": 1,
+  "rank_worst": 4,
+  "exam_worst_pct": 5.4
+ },
+ "BUG-07": {
+  "failing": [
+   "TC05"
+  ],
+  "seed_line": 126,
+  "score": 0.549,
+  "n_lines": 73,
+  "rank_best": 1,
+  "rank_worst": 2,
+  "exam_worst_pct": 2.7
+ },
+ "REG-01": {
+  "failing": [
+   "TC24"
+  ],
+  "seed_line": 141,
+  "score": 0.583,
+  "n_lines": 76,
+  "rank_best": 12,
+  "rank_worst": 24,
+  "exam_worst_pct": 31.6
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "v1.0_full": {
+  "total": 29,
+  "fail": 10,
+  "duration": 0.601,
+  "cov_line": "TOTAL                       117     18     56     11    79%",
+  "cases": {
+   "TC01": {
+    "status": "PASS",
+    "time": 0.014
+   },
+   "TC02": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC03": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC04": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC05": {
+    "status": "FAIL",
+    "time": 0.009
+   },
+   "TC06": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC07": {
+    "status": "FAIL",
+    "time": 0.008
+   },
+   "TC08": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC09": {
+    "status": "FAIL",
+    "time": 0.007
+   },
+   "TC10": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC11": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC12": {
+    "status": "FAIL",
+    "time": 0.009
+   },
+   "TC13": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC14": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC15": {
+    "status": "FAIL",
+    "time": 0.008
+   },
+   "TC16": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC17": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC18": {
+    "status": "FAIL",
+    "time": 0.006
+   },
+   "TC19": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC20": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC21": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC22": {
+    "status": "FAIL",
+    "time": 0.008
+   },
+   "TC23": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC24": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC25": {
+    "status": "FAIL",
+    "time": 0.007
+   },
+   "TC26": {
+    "status": "FAIL",
+    "time": 0.01
+   },
+   "TC27": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC28": {
+    "status": "FAIL",
+    "time": 0.016
+   },
+   "TC29": {
+    "status": "PASS",
+    "time": 0.097
+   }
+  }
+ },
+ "v1.0_regression": {
+  "total": 10,
+  "fail": 8,
+  "duration": 0.277,
+  "cov_line": "TOTAL                       117     32     56     16    65%",
+  "cases": {
+   "TC04": {
+    "status": "PASS",
+    "time": 0.016
+   },
+   "TC07": {
+    "status": "FAIL",
+    "time": 0.009
+   },
+   "TC09": {
+    "status": "FAIL",
+    "time": 0.007
+   },
+   "TC12": {
+    "status": "FAIL",
+    "time": 0.01
+   },
+   "TC15": {
+    "status": "FAIL",
+    "time": 0.008
+   },
+   "TC18": {
+    "status": "FAIL",
+    "time": 0.007
+   },
+   "TC22": {
+    "status": "FAIL",
+    "time": 0.008
+   },
+   "TC24": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC26": {
+    "status": "FAIL",
+    "time": 0.01
+   },
+   "TC28": {
+    "status": "FAIL",
+    "time": 0.016
+   }
+  }
+ },
+ "v1.1-rc_full": {
+  "total": 29,
+  "fail": 1,
+  "duration": 0.446,
+  "cov_line": "TOTAL                       117      8     56     10    88%",
+  "cases": {
+   "TC01": {
+    "status": "PASS",
+    "time": 0.015
+   },
+   "TC02": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC03": {
+    "status": "PASS",
+    "time": 0.005
+   },
+   "TC04": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC05": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC06": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC07": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC08": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC09": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC10": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC11": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC12": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC13": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC14": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC15": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC16": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC17": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC18": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC19": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC20": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC21": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC22": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC23": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC24": {
+    "status": "FAIL",
+    "time": 0.009
+   },
+   "TC25": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC26": {
+    "status": "PASS",
+    "time": 0.01
+   },
+   "TC27": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC28": {
+    "status": "PASS",
+    "time": 0.017
+   },
+   "TC29": {
+    "status": "PASS",
+    "time": 0.095
+   }
+  }
+ },
+ "v1.1-rc_regression": {
+  "total": 10,
+  "fail": 1,
+  "duration": 0.221,
+  "cov_line": "TOTAL                       117     26     56     17    71%",
+  "cases": {
+   "TC04": {
+    "status": "PASS",
+    "time": 0.016
+   },
+   "TC07": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC09": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC12": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC15": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC18": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC22": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC24": {
+    "status": "FAIL",
+    "time": 0.008
+   },
+   "TC26": {
+    "status": "PASS",
+    "time": 0.011
+   },
+   "TC28": {
+    "status": "PASS",
+    "time": 0.017
+   }
+  }
+ },
+ "v1.2_full": {
+  "total": 29,
+  "fail": 0,
+  "duration": 0.475,
+  "cov_line": "TOTAL                       117      9     56     11    87%",
+  "cases": {
+   "TC01": {
+    "status": "PASS",
+    "time": 0.018
+   },
+   "TC02": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC03": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC04": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC05": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC06": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC07": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC08": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC09": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC10": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC11": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC12": {
+    "status": "PASS",
+    "time": 0.01
+   },
+   "TC13": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC14": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC15": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC16": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC17": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC18": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC19": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC20": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC21": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC22": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC23": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC24": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC25": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC26": {
+    "status": "PASS",
+    "time": 0.025
+   },
+   "TC27": {
+    "status": "PASS",
+    "time": 0.009
+   },
+   "TC28": {
+    "status": "PASS",
+    "time": 0.017
+   },
+   "TC29": {
+    "status": "PASS",
+    "time": 0.102
+   }
+  }
+ },
+ "v1.2_regression": {
+  "total": 10,
+  "fail": 0,
+  "duration": 0.213,
+  "cov_line": "TOTAL                       117     27     56     18    69%",
+  "cases": {
+   "TC04": {
+    "status": "PASS",
+    "time": 0.017
+   },
+   "TC07": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC09": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC12": {
+    "status": "PASS",
+    "time": 0.01
+   },
+   "TC15": {
+    "status": "PASS",
+    "time": 0.008
+   },
+   "TC18": {
+    "status": "PASS",
+    "time": 0.006
+   },
+   "TC22": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC24": {
+    "status": "PASS",
+    "time": 0.007
+   },
+   "TC26": {
+    "status": "PASS",
+    "time": 0.011
+   },
+   "TC28": {
+    "status": "PASS",
+    "time": 0.019
+   }
+  }
+ }
+}

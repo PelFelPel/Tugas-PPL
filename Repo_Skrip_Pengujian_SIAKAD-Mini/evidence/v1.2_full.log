@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /home/claude/proyek
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 29 items
+
+tests/test_siakad.py::test_TC01_login_valid PASSED                       [  3%]
+tests/test_siakad.py::test_TC02_login_password_salah PASSED              [  6%]
+tests/test_siakad.py::test_TC03_enroll_tanpa_token PASSED                [ 10%]
+tests/test_siakad.py::test_TC04_enroll_berhasil PASSED                   [ 13%]
+tests/test_siakad.py::test_TC05_kode_mk_tidak_ada PASSED                 [ 17%]
+tests/test_siakad.py::test_TC06_body_kosong PASSED                       [ 20%]
+tests/test_siakad.py::test_TC07_duplikasi_mk PASSED                      [ 24%]
+tests/test_siakad.py::test_TC08_bentrok_jam_mulai_sama PASSED            [ 27%]
+tests/test_siakad.py::test_TC09_bentrok_irisan_sebagian PASSED           [ 31%]
+tests/test_siakad.py::test_TC10_jadwal_menempel_bukan_bentrok PASSED     [ 34%]
+tests/test_siakad.py::test_TC11_hari_berbeda_jam_sama PASSED             [ 37%]
+tests/test_siakad.py::test_TC12_kuota_penuh_ditolak PASSED               [ 41%]
+tests/test_siakad.py::test_TC13_kursi_terakhir_masih_bisa PASSED         [ 44%]
+tests/test_siakad.py::test_TC14_batas_sks_ipk_350 PASSED                 [ 48%]
+tests/test_siakad.py::test_TC15_batas_sks_ipk_tepat_300 PASSED           [ 51%]
+tests/test_siakad.py::test_TC16_batas_sks_ipk_275 PASSED                 [ 55%]
+tests/test_siakad.py::test_TC17_batas_sks_ipk_240 PASSED                 [ 58%]
+tests/test_siakad.py::test_TC18_ukt_belum_lunas_ditolak PASSED           [ 62%]
+tests/test_siakad.py::test_TC19_drop_berhasil PASSED                     [ 65%]
+tests/test_siakad.py::test_TC20_drop_tidak_terdaftar PASSED              [ 68%]
+tests/test_siakad.py::test_TC21_katalog_jumlah_peserta_bertambah PASSED  [ 72%]
+tests/test_siakad.py::test_TC22_drop_mengembalikan_kuota_katalog PASSED  [ 75%]
+tests/test_siakad.py::test_TC23_drop_memperbarui_total_sks PASSED        [ 79%]
+tests/test_siakad.py::test_TC24_ambil_ulang_setelah_drop PASSED          [ 82%]
+tests/test_siakad.py::test_TC25_billing_dan_krs_konsisten PASSED         [ 86%]
+tests/test_siakad.py::test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain PASSED [ 89%]
+tests/test_siakad.py::test_TC27_e2e_alur_krs_normal PASSED               [ 93%]
+tests/test_siakad.py::test_TC28_e2e_krs_war_10_mhs_3_kursi PASSED        [ 96%]
+tests/test_siakad.py::test_TC29_waktu_respons_200_operasi PASSED         [100%]
+
+-------- generated xml file: /home/claude/proyek/evidence/v1.2_full.xml --------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+siakad_mini/__init__.py       0      0      0      0   100%
+siakad_mini/app.py          117      9     56     11    87%   25-26, 98, 111, 126, 133->138, 138->141, 142, 150, 159, 179, 184->186
+---------------------------------------------------------------------
+TOTAL                       117      9     56     11    87%
+============================== 29 passed in 0.46s ==============================

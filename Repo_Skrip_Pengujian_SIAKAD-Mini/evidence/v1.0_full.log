@@ -1,0 +1,231 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /home/claude/proyek
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 29 items
+
+tests/test_siakad.py::test_TC01_login_valid PASSED                       [  3%]
+tests/test_siakad.py::test_TC02_login_password_salah PASSED              [  6%]
+tests/test_siakad.py::test_TC03_enroll_tanpa_token PASSED                [ 10%]
+tests/test_siakad.py::test_TC04_enroll_berhasil PASSED                   [ 13%]
+tests/test_siakad.py::test_TC05_kode_mk_tidak_ada FAILED                 [ 17%]
+tests/test_siakad.py::test_TC06_body_kosong PASSED                       [ 20%]
+tests/test_siakad.py::test_TC07_duplikasi_mk FAILED                      [ 24%]
+tests/test_siakad.py::test_TC08_bentrok_jam_mulai_sama PASSED            [ 27%]
+tests/test_siakad.py::test_TC09_bentrok_irisan_sebagian FAILED           [ 31%]
+tests/test_siakad.py::test_TC10_jadwal_menempel_bukan_bentrok PASSED     [ 34%]
+tests/test_siakad.py::test_TC11_hari_berbeda_jam_sama PASSED             [ 37%]
+tests/test_siakad.py::test_TC12_kuota_penuh_ditolak FAILED               [ 41%]
+tests/test_siakad.py::test_TC13_kursi_terakhir_masih_bisa PASSED         [ 44%]
+tests/test_siakad.py::test_TC14_batas_sks_ipk_350 PASSED                 [ 48%]
+tests/test_siakad.py::test_TC15_batas_sks_ipk_tepat_300 FAILED           [ 51%]
+tests/test_siakad.py::test_TC16_batas_sks_ipk_275 PASSED                 [ 55%]
+tests/test_siakad.py::test_TC17_batas_sks_ipk_240 PASSED                 [ 58%]
+tests/test_siakad.py::test_TC18_ukt_belum_lunas_ditolak FAILED           [ 62%]
+tests/test_siakad.py::test_TC19_drop_berhasil PASSED                     [ 65%]
+tests/test_siakad.py::test_TC20_drop_tidak_terdaftar PASSED              [ 68%]
+tests/test_siakad.py::test_TC21_katalog_jumlah_peserta_bertambah PASSED  [ 72%]
+tests/test_siakad.py::test_TC22_drop_mengembalikan_kuota_katalog FAILED  [ 75%]
+tests/test_siakad.py::test_TC23_drop_memperbarui_total_sks PASSED        [ 79%]
+tests/test_siakad.py::test_TC24_ambil_ulang_setelah_drop PASSED          [ 82%]
+tests/test_siakad.py::test_TC25_billing_dan_krs_konsisten FAILED         [ 86%]
+tests/test_siakad.py::test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain FAILED [ 89%]
+tests/test_siakad.py::test_TC27_e2e_alur_krs_normal PASSED               [ 93%]
+tests/test_siakad.py::test_TC28_e2e_krs_war_10_mhs_3_kursi FAILED        [ 96%]
+tests/test_siakad.py::test_TC29_waktu_respons_200_operasi PASSED         [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_TC05_kode_mk_tidak_ada __________________________
+
+ani = <conftest.Api object at 0x7f0e73cf7110>
+
+    @F
+    def test_TC05_kode_mk_tidak_ada(ani):
+>       assert ani.enroll("XX999").status_code == 404
+E       AssertionError: assert 500 == 404
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+E        +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = enroll('XX999')
+E        +      where enroll = <conftest.Api object at 0x7f0e73cf7110>.enroll
+
+tests/test_siakad.py:37: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    siakad_mini.app:app.py:875 Exception on /api/krs [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proyek/siakad_mini/app.py", line 126, in enroll
+    course = courses[code]  # BUG-07: KeyError -> HTTP 500 untuk kode tidak dikenal
+             ~~~~~~~^^^^^^
+KeyError: 'XX999'
+____________________________ test_TC07_duplikasi_mk ____________________________
+
+ani = <conftest.Api object at 0x7f0e73edd220>
+
+    @F
+    @R
+    def test_TC07_duplikasi_mk(ani):
+        assert ani.enroll("IF103").status_code == 201
+        r = ani.enroll("IF103")
+        # harus ditolak karena DUPLIKAT (bukan karena efek samping pengecekan lain)
+>       assert r.status_code == 409 and r.get_json()["error"] == "DUPLIKAT"
+E       AssertionError: assert (409 == 409 and 'JADWAL_BENTROK' == 'DUPLIKAT'
+E        +  where 409 = <WrapperTestResponse 60 bytes [409 CONFLICT]>.status_code
+E         
+E         - DUPLIKAT
+E         + JADWAL_BENTROK)
+
+tests/test_siakad.py:52: AssertionError
+______________________ test_TC09_bentrok_irisan_sebagian _______________________
+
+ani = <conftest.Api object at 0x7f0e73c032c0>
+
+    @F
+    @R
+    def test_TC09_bentrok_irisan_sebagian(ani):
+        assert ani.enroll("IF101").status_code == 201
+>       assert ani.enroll("IF102").status_code == 409  # 08:00-10:30 vs 09:00-11:30
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 201 == 409
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+E        +    where <WrapperTestResponse streamed [201 CREATED]> = enroll('IF102')
+E        +      where enroll = <conftest.Api object at 0x7f0e73c032c0>.enroll
+
+tests/test_siakad.py:65: AssertionError
+________________________ test_TC12_kuota_penuh_ditolak _________________________
+
+make_client = <function make_client.<locals>._make at 0x7f0e73dbe160>
+
+    @F
+    @R
+    def test_TC12_kuota_penuh_ditolak(make_client):
+        # IF101 kuota 3
+        for nim in ("2021010", "2021011", "2021012"):
+            assert make_client(nim, "pw").enroll("IF101").status_code == 201
+>       assert make_client("2021013", "pw").enroll("IF101").status_code == 409
+E       AssertionError: assert 201 == 409
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+E        +    where <WrapperTestResponse streamed [201 CREATED]> = enroll('IF101')
+E        +      where enroll = <conftest.Api object at 0x7f0e73e7b6b0>.enroll
+E        +        where <conftest.Api object at 0x7f0e73e7b6b0> = <function make_client.<locals>._make at 0x7f0e73dbe160>('2021013', 'pw')
+
+tests/test_siakad.py:86: AssertionError
+______________________ test_TC15_batas_sks_ipk_tepat_300 _______________________
+
+budi = <conftest.Api object at 0x7f0e73d9b410>
+
+    @F
+    @R
+    def test_TC15_batas_sks_ipk_tepat_300(budi):
+        for code in ("MK201", "MK202", "MK203", "MK204"):  # 24 SKS
+>           assert budi.enroll(code).status_code == 201, code
+E           AssertionError: MK204
+E           assert 422 == 201
+E            +  where 422 = <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]>.status_code
+E            +    where <WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]> = enroll('MK204')
+E            +      where enroll = <conftest.Api object at 0x7f0e73d9b410>.enroll
+
+tests/test_siakad.py:107: AssertionError
+______________________ test_TC18_ukt_belum_lunas_ditolak _______________________
+
+dewi = <conftest.Api object at 0x7f0e73e9e5d0>
+
+    @F
+    @R
+    def test_TC18_ukt_belum_lunas_ditolak(dewi):
+>       assert dewi.enroll("IF103").status_code == 403
+E       AssertionError: assert 201 == 403
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+E        +    where <WrapperTestResponse streamed [201 CREATED]> = enroll('IF103')
+E        +      where enroll = <conftest.Api object at 0x7f0e73e9e5d0>.enroll
+
+tests/test_siakad.py:128: AssertionError
+__________________ test_TC22_drop_mengembalikan_kuota_katalog __________________
+
+ani = <conftest.Api object at 0x7f0e73dd3050>
+
+    @I
+    @R
+    def test_TC22_drop_mengembalikan_kuota_katalog(ani):
+        ani.enroll("IF103")
+        ani.drop("IF103")
+>       assert ani.courses()["IF103"]["enrolled"] == 0
+E       assert 1 == 0
+
+tests/test_siakad.py:154: AssertionError
+_____________________ test_TC25_billing_dan_krs_konsisten ______________________
+
+dewi = <conftest.Api object at 0x7f0e73d8b1d0>
+
+    @I
+    def test_TC25_billing_dan_krs_konsisten(dewi):
+        assert dewi.c.get("/api/billing/status", headers=dewi.h).get_json()["ukt"] == "BELUM_LUNAS"
+>       assert dewi.enroll("IF103").status_code == 403
+E       AssertionError: assert 201 == 403
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+E        +    where <WrapperTestResponse streamed [201 CREATED]> = enroll('IF103')
+E        +      where enroll = <conftest.Api object at 0x7f0e73d8b1d0>.enroll
+
+tests/test_siakad.py:176: AssertionError
+____________ test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain ____________
+
+make_client = <function make_client.<locals>._make at 0x7f0e73c34c20>
+
+    @I
+    @R
+    def test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain(make_client):
+        a, b, c, d = (make_client(n, "pw") for n in ("2021010", "2021011", "2021012", "2021013"))
+        for x in (a, b, c):
+            assert x.enroll("IF101").status_code == 201
+>       assert d.enroll("IF101").status_code == 409
+E       AssertionError: assert 201 == 409
+E        +  where 201 = <WrapperTestResponse streamed [201 CREATED]>.status_code
+E        +    where <WrapperTestResponse streamed [201 CREATED]> = enroll('IF101')
+E        +      where enroll = <conftest.Api object at 0x7f0e73d88710>.enroll
+
+tests/test_siakad.py:186: AssertionError
+_____________________ test_TC28_e2e_krs_war_10_mhs_3_kursi _____________________
+
+make_client = <function make_client.<locals>._make at 0x7f0e73bea7a0>
+
+    @E
+    @R
+    def test_TC28_e2e_krs_war_10_mhs_3_kursi(make_client):
+        ok = sum(make_client(f"20210{n}", "pw").enroll("IF101").status_code == 201 for n in range(10, 20))
+>       assert ok == 3
+E       assert 4 == 3
+
+tests/test_siakad.py:208: AssertionError
+-------- generated xml file: /home/claude/proyek/evidence/v1.0_full.xml --------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+siakad_mini/__init__.py       0      0      0      0   100%
+siakad_mini/app.py          117     18     56     11    79%   18-19, 27-28, 98, 111, 128-130, 134-135, 139-140, 142, 152, 161, 179, 185
+---------------------------------------------------------------------
+TOTAL                       117     18     56     11    79%
+=========================== short test summary info ============================
+FAILED tests/test_siakad.py::test_TC05_kode_mk_tidak_ada - AssertionError: as...
+FAILED tests/test_siakad.py::test_TC07_duplikasi_mk - AssertionError: assert ...
+FAILED tests/test_siakad.py::test_TC09_bentrok_irisan_sebagian - AssertionErr...
+FAILED tests/test_siakad.py::test_TC12_kuota_penuh_ditolak - AssertionError: ...
+FAILED tests/test_siakad.py::test_TC15_batas_sks_ipk_tepat_300 - AssertionErr...
+FAILED tests/test_siakad.py::test_TC18_ukt_belum_lunas_ditolak - AssertionErr...
+FAILED tests/test_siakad.py::test_TC22_drop_mengembalikan_kuota_katalog - ass...
+FAILED tests/test_siakad.py::test_TC25_billing_dan_krs_konsisten - AssertionE...
+FAILED tests/test_siakad.py::test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain
+FAILED tests/test_siakad.py::test_TC28_e2e_krs_war_10_mhs_3_kursi - assert 4 ...
+======================== 10 failed, 19 passed in 0.59s =========================

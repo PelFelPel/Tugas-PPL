@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="10" time="0.221" timestamp="2026-12-18T04:01:40.569905+00:00" hostname="vm"><testcase classname="tests.test_siakad" name="test_TC04_enroll_berhasil" time="0.016" /><testcase classname="tests.test_siakad" name="test_TC07_duplikasi_mk" time="0.007" /><testcase classname="tests.test_siakad" name="test_TC09_bentrok_irisan_sebagian" time="0.007" /><testcase classname="tests.test_siakad" name="test_TC12_kuota_penuh_ditolak" time="0.009" /><testcase classname="tests.test_siakad" name="test_TC15_batas_sks_ipk_tepat_300" time="0.008" /><testcase classname="tests.test_siakad" name="test_TC18_ukt_belum_lunas_ditolak" time="0.006" /><testcase classname="tests.test_siakad" name="test_TC22_drop_mengembalikan_kuota_katalog" time="0.008" /><testcase classname="tests.test_siakad" name="test_TC24_ambil_ulang_setelah_drop" time="0.008"><failure message="AssertionError: assert 409 == 201&#10; +  where 409 = &lt;WrapperTestResponse streamed [409 CONFLICT]&gt;.status_code&#10; +    where &lt;WrapperTestResponse streamed [409 CONFLICT]&gt; = enroll('IF103')&#10; +      where enroll = &lt;conftest.Api object at 0x7f7b94fb0590&gt;.enroll">ani = &lt;conftest.Api object at 0x7f7b94fb0590&gt;
+
+    @I
+    @R
+    def test_TC24_ambil_ulang_setelah_drop(ani):
+        ani.enroll("IF103")
+        ani.drop("IF103")
+&gt;       assert ani.enroll("IF103").status_code == 201
+E       AssertionError: assert 409 == 201
+E        +  where 409 = &lt;WrapperTestResponse streamed [409 CONFLICT]&gt;.status_code
+E        +    where &lt;WrapperTestResponse streamed [409 CONFLICT]&gt; = enroll('IF103')
+E        +      where enroll = &lt;conftest.Api object at 0x7f7b94fb0590&gt;.enroll
+
+tests/test_siakad.py:170: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain" time="0.011" /><testcase classname="tests.test_siakad" name="test_TC28_e2e_krs_war_10_mhs_3_kursi" time="0.017" /></testsuite></testsuites>

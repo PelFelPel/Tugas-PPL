@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /home/claude/proyek
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 29 items / 19 deselected / 10 selected
+
+tests/test_siakad.py::test_TC04_enroll_berhasil PASSED                   [ 10%]
+tests/test_siakad.py::test_TC07_duplikasi_mk PASSED                      [ 20%]
+tests/test_siakad.py::test_TC09_bentrok_irisan_sebagian PASSED           [ 30%]
+tests/test_siakad.py::test_TC12_kuota_penuh_ditolak PASSED               [ 40%]
+tests/test_siakad.py::test_TC15_batas_sks_ipk_tepat_300 PASSED           [ 50%]
+tests/test_siakad.py::test_TC18_ukt_belum_lunas_ditolak PASSED           [ 60%]
+tests/test_siakad.py::test_TC22_drop_mengembalikan_kuota_katalog PASSED  [ 70%]
+tests/test_siakad.py::test_TC24_ambil_ulang_setelah_drop PASSED          [ 80%]
+tests/test_siakad.py::test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain PASSED [ 90%]
+tests/test_siakad.py::test_TC28_e2e_krs_war_10_mhs_3_kursi PASSED        [100%]
+
+----- generated xml file: /home/claude/proyek/evidence/v1.2_regression.xml -----
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+siakad_mini/__init__.py       0      0      0      0   100%
+siakad_mini/app.py          117     27     56     18    69%   25-26, 29-31, 79, 88, 96-99, 109-113, 120, 123, 126, 130, 133->138, 138->141, 142, 148, 150, 159, 169, 179, 181, 184->186
+---------------------------------------------------------------------
+TOTAL                       117     27     56     18    69%
+====================== 10 passed, 19 deselected in 0.20s =======================

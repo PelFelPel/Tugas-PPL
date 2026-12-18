@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="10" time="0.277" timestamp="2026-12-18T04:01:38.872138+00:00" hostname="vm"><testcase classname="tests.test_siakad" name="test_TC04_enroll_berhasil" time="0.016" /><testcase classname="tests.test_siakad" name="test_TC07_duplikasi_mk" time="0.009"><failure message="AssertionError: assert (409 == 409 and 'JADWAL_BENTROK' == 'DUPLIKAT'&#10; +  where 409 = &lt;WrapperTestResponse 60 bytes [409 CONFLICT]&gt;.status_code&#10;  &#10;  - DUPLIKAT&#10;  + JADWAL_BENTROK)">ani = &lt;conftest.Api object at 0x7fcda20d9280&gt;
+
+    @F
+    @R
+    def test_TC07_duplikasi_mk(ani):
+        assert ani.enroll("IF103").status_code == 201
+        r = ani.enroll("IF103")
+        # harus ditolak karena DUPLIKAT (bukan karena efek samping pengecekan lain)
+&gt;       assert r.status_code == 409 and r.get_json()["error"] == "DUPLIKAT"
+E       AssertionError: assert (409 == 409 and 'JADWAL_BENTROK' == 'DUPLIKAT'
+E        +  where 409 = &lt;WrapperTestResponse 60 bytes [409 CONFLICT]&gt;.status_code
+E         
+E         - DUPLIKAT
+E         + JADWAL_BENTROK)
+
+tests/test_siakad.py:52: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC09_bentrok_irisan_sebagian" time="0.007"><failure message="AssertionError: assert 201 == 409&#10; +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code&#10; +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF102')&#10; +      where enroll = &lt;conftest.Api object at 0x7fcda21234a0&gt;.enroll">ani = &lt;conftest.Api object at 0x7fcda21234a0&gt;
+
+    @F
+    @R
+    def test_TC09_bentrok_irisan_sebagian(ani):
+        assert ani.enroll("IF101").status_code == 201
+&gt;       assert ani.enroll("IF102").status_code == 409  # 08:00-10:30 vs 09:00-11:30
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 201 == 409
+E        +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code
+E        +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF102')
+E        +      where enroll = &lt;conftest.Api object at 0x7fcda21234a0&gt;.enroll
+
+tests/test_siakad.py:65: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC12_kuota_penuh_ditolak" time="0.010"><failure message="AssertionError: assert 201 == 409&#10; +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code&#10; +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF101')&#10; +      where enroll = &lt;conftest.Api object at 0x7fcda2267500&gt;.enroll&#10; +        where &lt;conftest.Api object at 0x7fcda2267500&gt; = &lt;function make_client.&lt;locals&gt;._make at 0x7fcda213bba0&gt;('2021013', 'pw')">make_client = &lt;function make_client.&lt;locals&gt;._make at 0x7fcda213bba0&gt;
+
+    @F
+    @R
+    def test_TC12_kuota_penuh_ditolak(make_client):
+        # IF101 kuota 3
+        for nim in ("2021010", "2021011", "2021012"):
+            assert make_client(nim, "pw").enroll("IF101").status_code == 201
+&gt;       assert make_client("2021013", "pw").enroll("IF101").status_code == 409
+E       AssertionError: assert 201 == 409
+E        +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code
+E        +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF101')
+E        +      where enroll = &lt;conftest.Api object at 0x7fcda2267500&gt;.enroll
+E        +        where &lt;conftest.Api object at 0x7fcda2267500&gt; = &lt;function make_client.&lt;locals&gt;._make at 0x7fcda213bba0&gt;('2021013', 'pw')
+
+tests/test_siakad.py:86: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC15_batas_sks_ipk_tepat_300" time="0.008"><failure message="AssertionError: MK204&#10;assert 422 == 201&#10; +  where 422 = &lt;WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]&gt;.status_code&#10; +    where &lt;WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]&gt; = enroll('MK204')&#10; +      where enroll = &lt;conftest.Api object at 0x7fcda219a030&gt;.enroll">budi = &lt;conftest.Api object at 0x7fcda219a030&gt;
+
+    @F
+    @R
+    def test_TC15_batas_sks_ipk_tepat_300(budi):
+        for code in ("MK201", "MK202", "MK203", "MK204"):  # 24 SKS
+&gt;           assert budi.enroll(code).status_code == 201, code
+E           AssertionError: MK204
+E           assert 422 == 201
+E            +  where 422 = &lt;WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]&gt;.status_code
+E            +    where &lt;WrapperTestResponse streamed [422 UNPROCESSABLE ENTITY]&gt; = enroll('MK204')
+E            +      where enroll = &lt;conftest.Api object at 0x7fcda219a030&gt;.enroll
+
+tests/test_siakad.py:107: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC18_ukt_belum_lunas_ditolak" time="0.007"><failure message="AssertionError: assert 201 == 403&#10; +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code&#10; +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF103')&#10; +      where enroll = &lt;conftest.Api object at 0x7fcda1fcaa80&gt;.enroll">dewi = &lt;conftest.Api object at 0x7fcda1fcaa80&gt;
+
+    @F
+    @R
+    def test_TC18_ukt_belum_lunas_ditolak(dewi):
+&gt;       assert dewi.enroll("IF103").status_code == 403
+E       AssertionError: assert 201 == 403
+E        +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code
+E        +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF103')
+E        +      where enroll = &lt;conftest.Api object at 0x7fcda1fcaa80&gt;.enroll
+
+tests/test_siakad.py:128: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC22_drop_mengembalikan_kuota_katalog" time="0.008"><failure message="assert 1 == 0">ani = &lt;conftest.Api object at 0x7fcda1fcba70&gt;
+
+    @I
+    @R
+    def test_TC22_drop_mengembalikan_kuota_katalog(ani):
+        ani.enroll("IF103")
+        ani.drop("IF103")
+&gt;       assert ani.courses()["IF103"]["enrolled"] == 0
+E       assert 1 == 0
+
+tests/test_siakad.py:154: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC24_ambil_ulang_setelah_drop" time="0.009" /><testcase classname="tests.test_siakad" name="test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain" time="0.010"><failure message="AssertionError: assert 201 == 409&#10; +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code&#10; +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF101')&#10; +      where enroll = &lt;conftest.Api object at 0x7fcda1fff1d0&gt;.enroll">make_client = &lt;function make_client.&lt;locals&gt;._make at 0x7fcda2014900&gt;
+
+    @I
+    @R
+    def test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain(make_client):
+        a, b, c, d = (make_client(n, "pw") for n in ("2021010", "2021011", "2021012", "2021013"))
+        for x in (a, b, c):
+            assert x.enroll("IF101").status_code == 201
+&gt;       assert d.enroll("IF101").status_code == 409
+E       AssertionError: assert 201 == 409
+E        +  where 201 = &lt;WrapperTestResponse streamed [201 CREATED]&gt;.status_code
+E        +    where &lt;WrapperTestResponse streamed [201 CREATED]&gt; = enroll('IF101')
+E        +      where enroll = &lt;conftest.Api object at 0x7fcda1fff1d0&gt;.enroll
+
+tests/test_siakad.py:186: AssertionError</failure></testcase><testcase classname="tests.test_siakad" name="test_TC28_e2e_krs_war_10_mhs_3_kursi" time="0.016"><failure message="assert 4 == 3">make_client = &lt;function make_client.&lt;locals&gt;._make at 0x7fcda2015c60&gt;
+
+    @E
+    @R
+    def test_TC28_e2e_krs_war_10_mhs_3_kursi(make_client):
+        ok = sum(make_client(f"20210{n}", "pw").enroll("IF101").status_code == 201 for n in range(10, 20))
+&gt;       assert ok == 3
+E       assert 4 == 3
+
+tests/test_siakad.py:208: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /home/claude/proyek
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 29 items / 19 deselected / 10 selected
+
+tests/test_siakad.py::test_TC04_enroll_berhasil PASSED                   [ 10%]
+tests/test_siakad.py::test_TC07_duplikasi_mk PASSED                      [ 20%]
+tests/test_siakad.py::test_TC09_bentrok_irisan_sebagian PASSED           [ 30%]
+tests/test_siakad.py::test_TC12_kuota_penuh_ditolak PASSED               [ 40%]
+tests/test_siakad.py::test_TC15_batas_sks_ipk_tepat_300 PASSED           [ 50%]
+tests/test_siakad.py::test_TC18_ukt_belum_lunas_ditolak PASSED           [ 60%]
+tests/test_siakad.py::test_TC22_drop_mengembalikan_kuota_katalog PASSED  [ 70%]
+tests/test_siakad.py::test_TC24_ambil_ulang_setelah_drop FAILED          [ 80%]
+tests/test_siakad.py::test_TC26_kursi_dibebaskan_drop_dapat_dipakai_mhs_lain PASSED [ 90%]
+tests/test_siakad.py::test_TC28_e2e_krs_war_10_mhs_3_kursi PASSED        [100%]
+
+=================================== FAILURES ===================================
+______________________ test_TC24_ambil_ulang_setelah_drop ______________________
+
+ani = <conftest.Api object at 0x7f7b94fb0590>
+
+    @I
+    @R
+    def test_TC24_ambil_ulang_setelah_drop(ani):
+        ani.enroll("IF103")
+        ani.drop("IF103")
+>       assert ani.enroll("IF103").status_code == 201
+E       AssertionError: assert 409 == 201
+E        +  where 409 = <WrapperTestResponse streamed [409 CONFLICT]>.status_code
+E        +    where <WrapperTestResponse streamed [409 CONFLICT]> = enroll('IF103')
+E        +      where enroll = <conftest.Api object at 0x7f7b94fb0590>.enroll
+
+tests/test_siakad.py:170: AssertionError
+--- generated xml file: /home/claude/proyek/evidence/v1.1-rc_regression.xml ----
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+siakad_mini/__init__.py       0      0      0      0   100%
+siakad_mini/app.py          117     26     56     17    71%   25-26, 29-31, 79, 88, 96-99, 109-113, 120, 123, 126, 130, 133->138, 138->141, 148, 150, 159, 169, 179, 181, 184->186
+---------------------------------------------------------------------
+TOTAL                       117     26     56     17    71%
+=========================== short test summary info ============================
+FAILED tests/test_siakad.py::test_TC24_ambil_ulang_setelah_drop - AssertionEr...
+================== 1 failed, 9 passed, 19 deselected in 0.21s ==================
